@@ -1,0 +1,360 @@
+/* Unique Premium Theme Setup */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #0f171e 0%, #1a2a36 50%, #253b4e 100%);
+    color: #fff;
+    overflow: hidden; /* Restricts manual scrolling completely */
+    width: 100vw;
+    height: 100vh;
+}
+
+h1, h2 {
+    text-align: center;
+    color: #ffb7c5; /* Aesthetic Rose Pink */
+    text-shadow: 0 0 10px rgba(255,183,197,0.3);
+}
+
+/* Screen Wrapper Engine */
+.screen-view {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+}
+
+/* Slider Design Styles */
+.main-title {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.slider-container {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 24px;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.slides {
+    position: relative;
+    height: 480px;
+}
+
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transform: scale(0.95);
+    transition: all 0.5s ease-in-out;
+    display: flex;
+    flex-direction: column;
+    pointer-events: none;
+}
+
+.slide.active {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+}
+
+.slide img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+}
+
+/* Scroll Box Area for Paragraph */
+.letter-box {
+    margin-top: 15px;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.25);
+    padding: 15px;
+    border-radius: 14px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+.letter-text {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #e2e8f0;
+    text-align: justify;
+}
+
+/* Pure Single Paragraph Controlled Heights */
+.scroll-area {
+    max-height: 140px;
+    overflow-y: auto;
+    padding-right: 5px;
+    margin: 10px;
+    transition: all 0.3s ease;
+}
+
+/* CSS Clamp for 'Read More' Collapse State */
+.text-collapsed .letter-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* Shows only first 2 lines initially */
+    -webkit-box-orient: vertical;  
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Custom Soft Pink Scrollbar */
+.scroll-area::-webkit-scrollbar {
+    width: 5px;
+}
+.scroll-area::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+.scroll-area::-webkit-scrollbar-thumb {
+    background: #ffb7c5;
+    border-radius: 10px;
+}
+
+.hidden {
+    display: none !important;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.read-more-btn {
+    background: #ffb7c5;
+    color: #0f171e;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: 0.3s;
+    align-self: center;
+}
+
+/* 6th Slide Button Screen Styling */
+.next-prompt-slide {
+    justify-content: center;
+    align-items: center;
+}
+
+.next-card-content {
+    background: rgba(0,0,0,0.2);
+    padding: 40px 20px;
+    border-radius: 16px;
+    text-align: center;
+    width: 100%;
+}
+
+.next-card-content h2 {
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+}
+
+.next-card-content p {
+    color: #cbd5e1;
+    margin-bottom: 30px;
+}
+
+#goToTreatBtn {
+    background: #ff6b81;
+    color: white;
+    border: none;
+    padding: 14px 40px;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255,107,129,0.4);
+    transition: 0.3s;
+}
+
+#goToTreatBtn:hover {
+    background: #ff4757;
+    transform: scale(1.05);
+}
+
+/* Slider Nav Arrows */
+.nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    color: white;
+    padding: 14px 16px;
+    cursor: pointer;
+    border-radius: 50%;
+    font-size: 18px;
+    transition: 0.3s;
+    z-index: 10;
+}
+.nav-btn:hover { background: #ffb7c5; color: #0f171e; }
+.prev-btn { left: -25px; }
+.next-btn { right: -25px; }
+
+/* Screen 2: Proposal Card layout */
+.proposal-card {
+    background: rgba(255, 255, 255, 0.07);
+    padding: 40px 30px;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.1);
+    max-width: 420px;
+    width: 100%;
+    position: relative;
+}
+
+.proposal-card h2 { font-size: 1.8rem; margin-bottom: 12px; }
+.proposal-card p { color: #cbd5e1; margin-bottom: 35px; }
+
+.btn-group {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    position: relative;
+    height: 50px;
+}
+
+#yesBtn, #noBtn {
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+#yesBtn {
+    background: #ff6b81;
+    color: white;
+    box-shadow: 0 4px 15px rgba(255,107,129,0.4);
+}
+#yesBtn:hover { transform: scale(1.1); }
+
+#noBtn {
+    background: #64748b;
+    color: white;
+    /*position: absolute;*/
+    left: 55%;
+}
+
+/* Screen 3: Final Celebration Viewports */
+.cake-container {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 28px;
+    
+    /* === FIX ZONE === */
+    width: 90%;            /* Mobile par corners se gap rakhega */
+    max-width: 420px;      /* Laptop par card ko 420px se bada nahi hone dega */
+    padding: 30px 20px;    /* Text ko card ki boundary se andar push karega */
+    text-align: center;    /* Saare text ko line-by-line center alignment dega */
+    
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    z-index: 10;
+    position: relative;
+    animation: zoomIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+    
+    
+}
+
+.cake {
+    font-size: 6.5rem;
+    margin-bottom: 15px;
+    animation: bounce 2s infinite;
+}
+
+.wishes-text {
+    font-size: 1rem;
+    color: #e2e8f0;
+    margin-top: 20px;
+    line-height: 1.6;
+  
+}
+
+/* Framework Animations */
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-25px); }
+}
+@keyframes zoomIn {
+    from { opacity: 0; transform: scale(0.6); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Floating Balloons Design */
+.balloon {
+    position: absolute;
+    bottom: -100px;
+    width: 45px;
+    height: 55px;
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    animation: floatUp 5.5s linear infinite;
+    opacity: 0.85;
+}
+.balloon::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 20px;
+    width: 2px;
+    height: 10px;
+    background: rgba(255,255,255,0.4);
+}
+#balloonContainer{ 
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  
+}
+@keyframes floatUp {
+    0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0.9; }
+    100% { transform: translateY(-115vh) translateX(40px) rotate(15deg); opacity: 0; }
+}
+
+/* Responsive Mobile Layouts */
+@media (max-width: 480px) {
+    .slider-container { max-width: 90%; }
+    .slides { height: 460px; }
+    .slide img { height: 180px; }
+    .scroll-area { max-height: 120px; }
+    .main-title { font-size: 2rem; }
+    .prev-btn { left: -10px; }
+    .next-btn { right: -10px; }
+    #noBtn { left: 50%; }
+}
